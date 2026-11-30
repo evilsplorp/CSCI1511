@@ -1,0 +1,8 @@
+1.	Using the textbook and internet as resources, discuss the benefits of starring repositories and projects on Github. 
+
+Essentially, starring repositories and projects on Github accomplishes two things:
+•	It is a personal bookmark to allow you to return to something you want to review or use in the future.
+•	It provides a metric to help determine the most popular, active, widely used, and (hopefully) respected projects in a specified language.
+This is not the same as ‘watching’ a project, as updates are not sent. It is simply a way to keep track of projects you like.
+Additionally, Github’s recommendation algorithm uses your starred projects to find similar tools and content that may be useful to you.
+You can also group your starred projects into custom lists, keeping similar projects together (or for whatever purpose you choose).
