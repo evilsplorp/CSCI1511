@@ -32,10 +32,14 @@ for index, column_header in enumerate(header_row):
 # from resource 1, rewritten for the provided CSV file
 dates, values = [], []
 for row in reader:
-    current_date = datetime.strptime(row[0], "%Y-%m-%d")
-    value = float(row[1])
-    dates.append(current_date)
-    values.append(value)
+    try:
+        current_date = datetime.strptime(row[0], "%Y-%m-%d")
+        value = float(row[1])
+    except:
+        print(f"Missing or invalid data for {row}.")
+    else:
+        dates.append(current_date)
+        values.append(value)
 
 # from resource 4
 fig, ax = plt.subplots()
