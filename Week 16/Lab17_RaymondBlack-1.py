@@ -1,0 +1,50 @@
+"""
+Program name: Hacker News Top Stories
+Author: Raymond Black
+Purpose: The purpose of the program is to extract the top 30 stories from Hacker News and display their titles,
+         discussion links, and number of comments. Once accepted, the data should be displayed in a bar chart.
+         The program makes use of the Hacker News API to retrieve the data and sorts the stories based on the
+         number of comments in descending order.
+Resources: 1) Starter code was obtained from Python Crash Course, 3rd Edition, Chapter 17, "Data Visualization"
+            section, specifically the "hn_submissions.py" example.
+
+Date: 2026-12-01
+"""
+
+from operator import itemgetter
+import requests
+
+# added import matplotlib.pyplot as plt to handle the bar chart visualization
+import matplotlib.pyplot as plt
+
+# Make an API call and check the response.
+url = "https://hacker-news.firebaseio.com/v0/topstories.json"
+r = requests.get(url)
+print(f"Status code: {r.status_code}")
+
+# Process information about each submission.
+submission_ids = r.json()
+submission_dicts = []
+for submission_id in submission_ids[:30]:
+    # Make a new API call for each submission.
+    url = f"https://hacker-news.firebaseio.com/v0/item/{submission_id}.json"
+    r = requests.get(url)
+    print(f"id: {submission_id}\tstatus: {r.status_code}")
+    response_dict = r.json()
+
+    # Build a dictionary for each article.
+    submission_dict = {
+        "title": response_dict["title"],
+        "hn_link": f"https://news.ycombinator.com/item?id={submission_id}",
+        # changing to a get method to avoid KeyError if "descendants" key is missing
+        # "comments": response_dict["descendants"],
+        "comments": response_dict.get("descendants", 0),
+    }
+    submission_dicts.append(submission_dict)
+
+submission_dicts = sorted(submission_dicts, key=itemgetter("comments"), reverse=True)
+
+for submission_dict in submission_dicts:
+    print(f"\nTitle: {submission_dict['title']}")
+    print(f"Discussion link: {submission_dict['hn_link']}")
+    print(f"Comments: {submission_dict['comments']}")
