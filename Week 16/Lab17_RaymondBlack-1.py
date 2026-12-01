@@ -48,3 +48,17 @@ for submission_dict in submission_dicts:
     print(f"\nTitle: {submission_dict['title']}")
     print(f"Discussion link: {submission_dict['hn_link']}")
     print(f"Comments: {submission_dict['comments']}")
+
+# Prepare data for bar chart visualization
+titles = [submission_dict["title"] for submission_dict in submission_dicts]
+comments = [submission_dict["comments"] for submission_dict in submission_dicts]
+
+# Create the bar chart
+plt.figure(figsize=(12, 6))
+plt.barh(titles, comments, color="skyblue")
+plt.xlabel("Number of Comments")
+plt.ylabel("Article Titles")
+plt.title("Top 30 Hacker News Stories by Comment Count")
+plt.gca().invert_yaxis()  # Invert y-axis to display stories from highest to lowest comment count
+plt.tight_layout()
+plt.show()
