@@ -108,6 +108,7 @@ fig.update_traces(
     marker_line_color="black",
     marker_line_width=1.5,
     opacity=0.6,
+    hovertemplate="<b>%{hovertext}</b><br>Comments: %{y}<extra></extra>",
 )
 
 fig.show()
