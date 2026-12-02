@@ -9,7 +9,10 @@ Resources: 1) Starter code was obtained from Python Crash Course, 3rd Edition, C
             section, specifically the "hn_submissions.py" example.
            2) Performed Google search to find plotly and went with plotly.express as it was easier to use than
             plotly.graph_objects.
-
+           3) Looked at the plotly express documentation to handle the bar chart appearance, including:
+                https://plotly.com/javascript/hover-text-and-formatting/
+                https://plotly.com/python/creating-and-updating-figures/
+                https://plotly.com/python/axes/
 
 Date: 2026-12-02
 """
@@ -99,16 +102,23 @@ fig = px.bar(
 )
 
 fig.update_layout(
+    width=2800,
+    height=1800,
     title_font_size=28,
     xaxis_title_font_size=20,
     yaxis_title_font_size=20,
+    xaxis=dict(
+        type="category",
+        tickangle=-45,
+        tickfont=dict(size=12),
+    ),
 )
 fig.update_traces(
     marker_color="purple",
     marker_line_color="black",
     marker_line_width=1.5,
     opacity=0.6,
-    hovertemplate="<b>%{hovertext}</b><br>Comments: %{y}<extra></extra>",
+    hovertemplate="<b>%{hovertext}</b><br><br>Comments: %{y}<extra></extra>",
 )
 
 fig.show()
