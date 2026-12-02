@@ -7,8 +7,11 @@ Purpose: The purpose of the program is to extract the top 30 stories from Hacker
          number of comments in descending order.
 Resources: 1) Starter code was obtained from Python Crash Course, 3rd Edition, Chapter 17, "Data Visualization"
             section, specifically the "hn_submissions.py" example.
+           2) Performed Google search to find plotly and went with plotly.express as it was easier to use than
+            plotly.graph_objects.
 
-Date: 2026-12-01
+
+Date: 2026-12-02
 """
 
 from operator import itemgetter
@@ -74,18 +77,16 @@ for submission_dict in submission_dicts:
     # plt.show()
     # end original bar chart code
 
-    title = [submission_dict["title"] for submission_dict in submission_dicts]
-    hn_link = [submission_dict["hn_link"] for submission_dict in submission_dicts]
+    title = submission_dict["title"]
+    hn_link = submission_dict["hn_link"]
 
     wrapped_title = "<br>".join(textwrap.wrap(title, width=25))
 
-    title.append(title)
+    titles.append(title)
     links.append(f'<a href="{hn_link}">{wrapped_title}</a>')
+    comments.append(submission_dict["comments"])
 
-    comments.append = [
-        submission_dict["comments"] for submission_dict in submission_dicts
-    ]
-    # hover_texts = titles
+    hover_texts = titles
 
 title = "Top 30 Hacker News Stories by Comment Count"
 labels = {"x": "Article Titles", "y": "Number of Comments"}
