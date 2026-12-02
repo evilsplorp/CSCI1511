@@ -12,10 +12,14 @@ Date: 2026-12-01
 """
 
 from operator import itemgetter
+import textwrap
 import requests
 
-# added import matplotlib.pyplot as plt to handle the bar chart visualization
-import matplotlib.pyplot as plt
+# removed import matplotlib.pyplot as plt to handle the bar chart visualization
+# import matplotlib.pyplot as plt
+
+# added import plotly.express as px to handle the bar chart visualization
+import plotly.express as px
 
 # Make an API call and check the response.
 url = "https://hacker-news.firebaseio.com/v0/topstories.json"
@@ -25,6 +29,7 @@ print(f"Status code: {r.status_code}")
 # Process information about each submission.
 submission_ids = r.json()
 submission_dicts = []
+
 for submission_id in submission_ids[:30]:
     # Make a new API call for each submission.
     url = f"https://hacker-news.firebaseio.com/v0/item/{submission_id}.json"
@@ -44,21 +49,64 @@ for submission_id in submission_ids[:30]:
 
 submission_dicts = sorted(submission_dicts, key=itemgetter("comments"), reverse=True)
 
+titles = []
+links = []
+comments = []
+
 for submission_dict in submission_dicts:
     print(f"\nTitle: {submission_dict['title']}")
     print(f"Discussion link: {submission_dict['hn_link']}")
     print(f"Comments: {submission_dict['comments']}")
 
-# Prepare data for bar chart visualization
-titles = [submission_dict["title"] for submission_dict in submission_dicts]
-comments = [submission_dict["comments"] for submission_dict in submission_dicts]
+    # original bar chart code
+    # Prepare data for bar chart visualization
+    # titles = [submission_dict["title"] for submission_dict in submission_dicts]
+    # comments = [submission_dict["comments"] for submission_dict in submission_dicts]
 
-# Create the bar chart
-plt.figure(figsize=(12, 6))
-plt.barh(titles, comments, color="skyblue")
-plt.xlabel("Number of Comments")
-plt.ylabel("Article Titles")
-plt.title("Top 30 Hacker News Stories by Comment Count")
-plt.gca().invert_yaxis()  # Invert y-axis to display stories from highest to lowest comment count
-plt.tight_layout()
-plt.show()
+    # # Create the bar chart
+    # plt.figure(figsize=(12, 6))
+    # plt.barh(titles, comments, color="purple")
+    # plt.xlabel("Number of Comments")
+    # plt.ylabel("Article Titles")
+    # plt.title("Top 30 Hacker News Stories by Comment Count")
+    # plt.gca().invert_yaxis()  # Flip y-axis to display stories from highest to lowest comment count
+    # plt.tight_layout()
+    # plt.show()
+    # end original bar chart code
+
+    title = [submission_dict["title"] for submission_dict in submission_dicts]
+    hn_link = [submission_dict["hn_link"] for submission_dict in submission_dicts]
+
+    wrapped_title = "<br>".join(textwrap.wrap(title, width=25))
+
+    title.append(title)
+    links.append(f'<a href="{hn_link}">{wrapped_title}</a>')
+
+    comments.append = [
+        submission_dict["comments"] for submission_dict in submission_dicts
+    ]
+    # hover_texts = titles
+
+title = "Top 30 Hacker News Stories by Comment Count"
+labels = {"x": "Article Titles", "y": "Number of Comments"}
+fig = px.bar(
+    x=links,
+    y=comments,
+    title=title,
+    labels=labels,
+    hover_name=hover_texts,
+)
+
+fig.update_layout(
+    title_font_size=28,
+    xaxis_title_font_size=20,
+    yaxis_title_font_size=20,
+)
+fig.update_traces(
+    marker_color="purple",
+    marker_line_color="black",
+    marker_line_width=1.5,
+    opacity=0.6,
+)
+
+fig.show()
